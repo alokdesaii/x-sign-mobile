@@ -2,3 +2,5 @@
 .vercel/
 .DS_Store
 feature-gap.md
+.vercel
+.env*
