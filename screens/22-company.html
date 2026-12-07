@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>22 · Company details</title>
+<link rel="stylesheet" href="../tokens.css">
+<style>
+  a { color: inherit; text-decoration: none; }
+  .top { background: var(--navy); color: var(--white); padding: 52px var(--s4) var(--s5); display: flex; align-items: center; gap: var(--s3); }
+  .ib { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: rgba(255,255,255,.08); color: var(--white); flex: none; }
+  .top h1 { font-size: 20px; font-weight: 600; }
+  .scroll { flex: 1; overflow-y: auto; padding: var(--s5) var(--s4) 120px; display: flex; flex-direction: column; gap: var(--s4); }
+  .logo { display: flex; align-items: center; gap: var(--s4); background: var(--white); border-radius: var(--r-lg); padding: var(--s4); }
+  .logo .lg { width: 56px; height: 56px; border-radius: var(--r-md); background: var(--navy); color: var(--green); display: grid; place-items: center; font-weight: 700; font-size: 18px; flex: none; }
+  .logo div { flex: 1; } .logo b { display: block; font-size: 15px; color: var(--ink); } .logo small { font-size: 12px; color: var(--gray); }
+  .logo label { font-size: 14px; font-weight: 600; color: var(--navy); cursor: pointer; } .logo input { display: none; }
+  .f { font-size: 13px; color: var(--gray); display: flex; flex-direction: column; gap: 6px; }
+  .f input, .f textarea { border: 1px solid var(--line); border-radius: var(--r-md); padding: 0 var(--s4); font: 16px Inter; color: var(--ink); background: var(--white); outline: none; }
+  .f input { height: 52px; } .f textarea { height: 88px; padding: 14px var(--s4); line-height: 22px; resize: none; }
+  .f input:focus, .f textarea:focus { border-color: var(--navy); }
+  .label { font-size: 13px; font-weight: 600; color: var(--gray); margin: var(--s2) var(--s1) 0; }
+  .stamp { display: flex; align-items: center; gap: var(--s4); background: var(--white); border-radius: var(--r-lg); padding: var(--s4); }
+  .stamp .st { width: 72px; height: 72px; border-radius: 50%; border: 2px solid #2F5BD3; color: #2F5BD3; display: grid; place-items: center; text-align: center; font-size: 9px; font-weight: 700; line-height: 11px; flex: none; transform: rotate(-8deg); }
+  .stamp div { flex: 1; } .stamp b { display: block; font-size: 15px; color: var(--ink); } .stamp small { font-size: 12px; color: var(--gray); }
+  .stamp a { font-size: 14px; font-weight: 600; color: var(--navy); }
+  .bottom { position: absolute; left: 0; right: 0; bottom: 0; background: var(--white); border-top: 1px solid var(--line); padding: var(--s3) var(--s4) 34px; }
+</style>
+</head>
+<body>
+<main class="device">
+  <header class="top">
+    <a class="ib" href="21-profile.html" aria-label="Back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m15 18-6-6 6-6"/></svg></a>
+    <h1>Company details</h1>
+  </header>
+
+  <form class="scroll" id="form">
+    <section class="logo">
+      <span class="lg">AC</span>
+      <div><b>Company logo</b><small>Shown on emails and certificates</small></div>
+      <label>Change<input type="file" accept="image/*"></label>
+    </section>
+    <label class="f">Company name<input value="Acme Industries Pvt Ltd"></label>
+    <label class="f">Company email<input type="email" value="admin@example.com"></label>
+    <label class="f">Phone<input type="tel" value="+91 22 4000 1234"></label>
+    <label class="f">Address<textarea>12 Marine Drive, Mumbai 400020</textarea></label>
+    <p class="label">Company stamp</p>
+    <section class="stamp">
+      <span class="st">ACME<br>INDUSTRIES<br>★ MUMBAI ★</span>
+      <div><b>Stamp</b><small>Used by the Stamp field</small></div>
+      <a href="17-adopt.html?v=upload">Replace</a>
+    </section>
+  </form>
+
+  <div class="bottom"><button class="btn btn-primary" id="save" disabled>Save changes</button></div>
+  <span class="home-ind"></span>
+</main>
+<script>
+  form.oninput = () => save.disabled = false;
+  save.onclick = () => { save.textContent = '✓ Saved'; save.disabled = true; setTimeout(() => save.textContent = 'Save changes', 1200); };
+</script>
+</body>
+</html>

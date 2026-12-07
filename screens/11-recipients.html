@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>11 · Add recipients</title>
+<link rel="stylesheet" href="../tokens.css">
+<style>
+  a { color: inherit; text-decoration: none; }
+  .top { background: var(--navy); color: var(--white); padding: 52px var(--s4) var(--s5); }
+  .nav { display: flex; align-items: center; gap: var(--s3); }
+  .ib { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: rgba(255,255,255,.08); color: var(--white); flex: none; }
+  .nav h1 { flex: 1; font-size: 20px; font-weight: 600; }
+  .steps { display: flex; gap: 6px; margin-top: var(--s5); }
+  .steps i { flex: 1; height: 4px; border-radius: 2px; background: rgba(255,255,255,.15); }
+  .steps i.on { background: var(--green); }
+  .stepl { font-size: 13px; color: var(--gray); margin-top: 8px; }
+  .stepl b { color: var(--white); font-weight: 600; }
+
+  .scroll { flex: 1; overflow-y: auto; padding: var(--s5) var(--s4) 120px; }
+  .order { display: flex; align-items: center; justify-content: space-between; background: var(--white); border-radius: var(--r-lg); padding: 14px var(--s4); margin-bottom: var(--s4); }
+  .order p { font-size: 15px; font-weight: 500; color: var(--ink); }
+  .order small { display: block; font-size: 12px; color: var(--gray); font-weight: 400; }
+  .sw { width: 44px; height: 26px; border-radius: 13px; background: var(--line); border: 0; position: relative; cursor: pointer; flex: none; }
+  .sw::after { content: ''; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: var(--white); transition: left .15s; }
+  .sw[aria-checked=true] { background: var(--green); }
+  .sw[aria-checked=true]::after { left: 21px; }
+  .list { background: var(--white); border-radius: var(--r-lg); }
+  .r { display: flex; align-items: center; gap: var(--s3); padding: 12px var(--s4); }
+  .r + .r { border-top: 1px solid var(--bg); }
+  .num { width: 20px; font-size: 13px; font-weight: 600; color: var(--gray); text-align: center; flex: none; }
+  .noorder .num { display: none; }
+  .av { width: 40px; height: 40px; border-radius: 50%; background: var(--bg); color: var(--navy); display: grid; place-items: center; font-weight: 600; font-size: 14px; flex: none; }
+  .who { flex: 1; min-width: 0; }
+  .who p { font-size: 15px; font-weight: 600; color: var(--ink); }
+  .who small { display: block; font-size: 12px; color: var(--gray); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .role { font-size: 12px; font-weight: 600; padding: 4px 8px; border-radius: 10px; background: var(--chip-partial-bg, #E6EEFF); color: #2F5BD3; flex: none; }
+  .role.cc { background: var(--bg); color: var(--gray); }
+  .add { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; height: 52px; margin-top: var(--s3); border: 1.5px dashed var(--line); border-radius: var(--r-lg); background: none; font: 600 15px Inter; color: var(--navy); cursor: pointer; }
+
+  .bottom { position: absolute; left: 0; right: 0; bottom: 0; background: var(--white); border-top: 1px solid var(--line); padding: var(--s3) var(--s4) 34px; display: flex; gap: var(--s3); }
+  .bottom .btn { flex: 1; }
+
+  .scrim { position: absolute; inset: 0; background: rgba(0,23,65,.45); }
+  .sheet { position: absolute; left: 0; right: 0; bottom: 0; background: var(--white); border-radius: 24px 24px 0 0; padding: 8px var(--s5) 34px; display: flex; flex-direction: column; gap: var(--s4); animation: up .25s ease-out; }
+  @keyframes up { from { transform: translateY(100%); } }
+  @media (prefers-reduced-motion: reduce) { .sheet { animation: none; } }
+  .grab { width: 36px; height: 4px; border-radius: 2px; background: var(--line); margin: 0 auto; }
+  .sheet h2 { font-size: 18px; font-weight: 600; color: var(--navy); }
+  .sheet label { font-size: 13px; color: var(--gray); display: flex; flex-direction: column; gap: 6px; }
+  .sheet input { height: 52px; border: 1px solid var(--line); border-radius: var(--r-md); padding: 0 var(--s4); font: 16px Inter; color: var(--ink); outline: none; }
+  .sheet input:focus { border-color: var(--navy); }
+  .seg { display: flex; background: var(--bg); border-radius: 12px; padding: 4px; }
+  .seg button { flex: 1; height: 40px; border: 0; border-radius: 8px; background: none; font: 500 14px Inter; color: var(--gray); cursor: pointer; }
+  .seg button[aria-pressed=true] { background: var(--white); color: var(--navy); font-weight: 600; box-shadow: 0 1px 3px rgba(0,23,65,.1); }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main class="device">
+  <header class="top">
+    <div class="nav">
+      <a class="ib" href="10-upload.html?demo" aria-label="Back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m15 18-6-6 6-6"/></svg></a>
+      <h1>New envelope</h1>
+    </div>
+    <div class="steps"><i class="on"></i><i class="on"></i><i></i><i></i></div>
+    <p class="stepl"><b>Step 2 of 4</b> · Add recipients</p>
+  </header>
+
+  <div class="scroll">
+    <div class="order">
+      <p>Set signing order<small>Recipients sign one after another</small></p>
+      <button class="sw" role="switch" aria-checked="true" id="ord" aria-label="Set signing order"></button>
+    </div>
+    <section class="list" id="list"></section>
+    <button class="add" id="addBtn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Add recipient</button>
+  </div>
+
+  <div class="bottom"><a class="btn btn-primary" href="12-fields.html" id="next">Next</a></div>
+
+  <div id="sheetWrap" hidden>
+    <div class="scrim" id="scrim"></div>
+    <section class="sheet" role="dialog" aria-modal="true" aria-labelledby="st">
+      <div class="grab"></div>
+      <h2 id="st">Add recipient</h2>
+      <label>Name<input id="nm" placeholder="Full name"></label>
+      <label>Email<input id="em" type="email" placeholder="name@company.com"></label>
+      <div class="seg" id="seg"><button aria-pressed="true" data-r="sign">Needs to sign</button><button aria-pressed="false" data-r="cc">Receives a copy</button></div>
+      <button class="btn btn-primary" id="save" disabled>Add</button>
+    </section>
+  </div>
+  <span class="home-ind"></span>
+</main>
+<script>
+  const people = [
+    { n: 'Meera K', e: 'meera.k@example.com', r: 'sign' },
+    { n: 'Rahul M', e: 'rahul.m@example.com', r: 'sign' },
+    { n: 'Legal team', e: 'legal@example.com', r: 'cc' },
+  ];
+  const ini = n => n.split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase();
+  const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const render = () => {
+    list.innerHTML = people.map((p, i) => `<div class="r"><span class="num">${i + 1}</span><span class="av">${ini(p.n)}</span><div class="who"><p>${esc(p.n)}</p><small>${esc(p.e)}</small></div><span class="role ${p.r}">${p.r === 'cc' ? 'Copy' : 'Signer'}</span></div>`).join('');
+    list.hidden = !people.length;
+    next.classList.toggle('disabled', !people.some(p => p.r === 'sign'));
+  };
+  ord.onclick = () => { const on = ord.getAttribute('aria-checked') !== 'true'; ord.setAttribute('aria-checked', on); list.classList.toggle('noorder', !on); };
+  const open = v => { sheetWrap.hidden = !v; if (v) nm.focus({ preventScroll: true }); };
+  addBtn.onclick = () => open(true); scrim.onclick = () => open(false);
+  seg.querySelectorAll('button').forEach(b => b.onclick = () => seg.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)));
+  const valid = () => save.disabled = !(nm.value.trim() && /^\S+@\S+\.\S+$/.test(em.value));
+  nm.oninput = em.oninput = valid;
+  save.onclick = () => {
+    people.push({ n: nm.value.trim(), e: em.value.trim(), r: seg.querySelector('[aria-pressed=true]').dataset.r });
+    nm.value = em.value = ''; valid(); open(false); render();
+  };
+  if (new URLSearchParams(location.search).has('add')) open(true);
+  render();
+</script>
+</body>
+</html>

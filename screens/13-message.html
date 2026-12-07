@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>13 · Envelope message</title>
+<link rel="stylesheet" href="../tokens.css">
+<style>
+  a { color: inherit; text-decoration: none; }
+  .top { background: var(--navy); color: var(--white); padding: 52px var(--s4) var(--s5); }
+  .nav { display: flex; align-items: center; gap: var(--s3); }
+  .ib { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: rgba(255,255,255,.08); color: var(--white); flex: none; }
+  .nav h1 { flex: 1; font-size: 20px; font-weight: 600; }
+  .steps { display: flex; gap: 6px; margin-top: var(--s5); }
+  .steps i { flex: 1; height: 4px; border-radius: 2px; background: var(--green); }
+  .stepl { font-size: 13px; color: var(--gray); margin-top: 8px; }
+  .stepl b { color: var(--white); font-weight: 600; }
+
+  .scroll { flex: 1; overflow-y: auto; padding: var(--s5) var(--s4) 120px; display: flex; flex-direction: column; gap: var(--s4); }
+  label { font-size: 13px; color: var(--gray); display: flex; flex-direction: column; gap: 6px; }
+  input, textarea { border: 1px solid var(--line); border-radius: var(--r-md); padding: 0 var(--s4); font: 16px Inter; color: var(--ink); background: var(--white); outline: none; }
+  input { height: 52px; }
+  textarea { height: 140px; padding: 14px var(--s4); resize: none; line-height: 22px; }
+  input:focus, textarea:focus { border-color: var(--navy); }
+  .cnt { align-self: flex-end; font-size: 12px; color: var(--gray); margin-top: -2px; }
+  .hint { font-size: 12px; color: var(--gray); }
+
+  .bottom { position: absolute; left: 0; right: 0; bottom: 0; background: var(--white); border-top: 1px solid var(--line); padding: var(--s3) var(--s4) 34px; }
+</style>
+</head>
+<body>
+<main class="device">
+  <header class="top">
+    <div class="nav">
+      <a class="ib" href="12-fields.html" aria-label="Back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m15 18-6-6 6-6"/></svg></a>
+      <h1>New envelope</h1>
+    </div>
+    <div class="steps"><i></i><i></i><i></i><i></i></div>
+    <p class="stepl"><b>Step 4 of 4</b> · Message</p>
+  </header>
+
+  <div class="scroll">
+    <label>Email subject<input id="sub" value="Please sign: Service Agreement.pdf" maxlength="100"></label>
+    <label>Message (optional)<textarea id="msg" maxlength="500" placeholder="Add a note for your recipients"></textarea></label>
+    <span class="cnt" id="cnt">0 / 500</span>
+    <label>Expires on<input type="date" id="exp" value="2026-12-03" min="2026-11-27" max="2026-12-11"></label>
+    <p class="hint">Up to 15 days from today. You can change it later.</p>
+  </div>
+
+  <div class="bottom"><a class="btn btn-primary" href="14-review.html" id="next">Review</a></div>
+  <span class="home-ind"></span>
+</main>
+<script>
+  msg.oninput = () => cnt.textContent = `${msg.value.length} / 500`;
+  sub.oninput = () => next.classList.toggle('disabled', !sub.value.trim());
+</script>
+</body>
+</html>

@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>23 · Users &amp; roles</title>
+<link rel="stylesheet" href="../tokens.css">
+<style>
+  a { color: inherit; text-decoration: none; }
+  .top { background: var(--navy); color: var(--white); padding: 52px var(--s4) var(--s5); display: flex; align-items: center; gap: var(--s3); }
+  .ib { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: rgba(255,255,255,.08); color: var(--white); flex: none; }
+  .top h1 { flex: 1; font-size: 20px; font-weight: 600; }
+  .add { width: 40px; height: 40px; border-radius: 50%; background: var(--green); color: var(--navy); display: grid; place-items: center; border: 0; cursor: pointer; }
+  .scroll { flex: 1; overflow-y: auto; padding: var(--s4) var(--s4) 60px; }
+  .search { margin-bottom: var(--s4); }
+  .label { font-size: 13px; font-weight: 600; color: var(--gray); margin: 0 var(--s1) var(--s2); }
+  .list { background: var(--white); border-radius: var(--r-lg); }
+  .u { display: flex; align-items: center; gap: var(--s3); padding: 12px var(--s4); }
+  .u + .u { border-top: 1px solid var(--bg); }
+  .av { width: 40px; height: 40px; border-radius: 50%; background: var(--bg); color: var(--navy); display: grid; place-items: center; font-weight: 600; font-size: 14px; flex: none; }
+  .u div { flex: 1; min-width: 0; }
+  .u p { font-size: 15px; font-weight: 600; color: var(--ink); }
+  .u small { display: block; font-size: 12px; color: var(--gray); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .role { font-size: 12px; font-weight: 600; padding: 4px 8px; border-radius: 10px; background: var(--bg); color: var(--gray); flex: none; }
+  .role.admin { background: #E6EEFF; color: #2F5BD3; }
+  .off { opacity: .55; }
+
+  .scrim { position: absolute; inset: 0; background: rgba(0,23,65,.45); }
+  .sheet { position: absolute; left: 0; right: 0; bottom: 0; background: var(--white); border-radius: 24px 24px 0 0; padding: 8px var(--s5) 34px; display: flex; flex-direction: column; gap: var(--s4); animation: up .25s ease-out; }
+  @keyframes up { from { transform: translateY(100%); } }
+  @media (prefers-reduced-motion: reduce) { .sheet { animation: none; } }
+  .grab { width: 36px; height: 4px; border-radius: 2px; background: var(--line); margin: 0 auto; }
+  .sheet h2 { font-size: 18px; font-weight: 600; color: var(--navy); }
+  .sheet label { font-size: 13px; color: var(--gray); display: flex; flex-direction: column; gap: 6px; }
+  .sheet input { height: 52px; border: 1px solid var(--line); border-radius: var(--r-md); padding: 0 var(--s4); font: 16px Inter; color: var(--ink); outline: none; }
+  .sheet input:focus { border-color: var(--navy); }
+  .seg { display: flex; background: var(--bg); border-radius: 12px; padding: 4px; }
+  .seg button { flex: 1; height: 40px; border: 0; border-radius: 8px; background: none; font: 500 14px Inter; color: var(--gray); cursor: pointer; }
+  .seg button[aria-pressed=true] { background: var(--white); color: var(--navy); font-weight: 600; box-shadow: 0 1px 3px rgba(0,23,65,.1); }
+  .hint { font-size: 12px; color: var(--gray); margin-top: -8px; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main class="device">
+  <header class="top">
+    <a class="ib" href="21-profile.html" aria-label="Back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m15 18-6-6 6-6"/></svg></a>
+    <h1>Users &amp; roles</h1>
+    <button class="add" id="addBtn" aria-label="Add user"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
+  </header>
+
+  <div class="scroll">
+    <label class="field search">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="q" type="search" placeholder="Search users" aria-label="Search users">
+    </label>
+    <p class="label" id="cnt"></p>
+    <section class="list" id="list"></section>
+  </div>
+
+  <div id="sw" hidden>
+    <div class="scrim" id="scrim"></div>
+    <section class="sheet" role="dialog" aria-modal="true" aria-labelledby="st">
+      <div class="grab"></div>
+      <h2 id="st">Add user</h2>
+      <label>Full name<input id="nm" placeholder="Full name"></label>
+      <label>Email<input id="em" type="email" placeholder="name@company.com"></label>
+      <div class="seg" id="seg"><button aria-pressed="false" data-r="Admin">Admin</button><button aria-pressed="true" data-r="User">User</button></div>
+      <p class="hint" id="hint">Can send and sign documents.</p>
+      <button class="btn btn-primary" id="save" disabled>Send invite</button>
+    </section>
+  </div>
+  <span class="home-ind"></span>
+</main>
+<script>
+  const U = [
+    { n: 'Alok Desai', e: 'alok@example.com', r: 'Admin' },
+    { n: 'Priya S', e: 'priya.s@example.com', r: 'Admin' },
+    { n: 'Rahul M', e: 'rahul.m@example.com', r: 'User' },
+    { n: 'Meera K', e: 'meera.k@example.com', r: 'User' },
+    { n: 'Arjun T', e: 'arjun.t@example.com', r: 'User', off: true },
+  ];
+  const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const ini = n => n.split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase();
+  const render = () => {
+    const k = q.value.toLowerCase(), r = U.filter(u => (u.n + u.e).toLowerCase().includes(k));
+    cnt.textContent = `${r.length} user${r.length === 1 ? '' : 's'}`;
+    list.innerHTML = r.map(u => `<a href="31-manage-user.html" class="u ${u.off ? 'off' : ''}"><span class="av">${ini(u.n)}</span><div><p>${esc(u.n)}</p><small>${esc(u.e)}${u.off ? ' · Inactive' : u.inv ? ' · Invited' : ''}</small></div><span class="role ${u.r === 'Admin' ? 'admin' : ''}">${u.r}</span></a>`).join('');
+  };
+  const open = v => { sw.hidden = !v; if (v) nm.focus({ preventScroll: true }); };
+  addBtn.onclick = () => open(true); scrim.onclick = () => open(false);
+  seg.querySelectorAll('button').forEach(b => b.onclick = () => { seg.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); hint.textContent = b.dataset.r === 'Admin' ? 'Can also manage users, templates and company details.' : 'Can send and sign documents.'; });
+  const valid = () => save.disabled = !(nm.value.trim() && /^\S+@\S+\.\S+$/.test(em.value));
+  nm.oninput = em.oninput = valid;
+  save.onclick = () => { U.push({ n: nm.value.trim(), e: em.value.trim(), r: seg.querySelector('[aria-pressed=true]').dataset.r, inv: true }); nm.value = em.value = ''; valid(); open(false); render(); };
+  q.oninput = render; render();
+  if (new URLSearchParams(location.search).has('add')) open(true);
+</script>
+</body>
+</html>

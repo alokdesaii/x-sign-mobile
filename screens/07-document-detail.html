@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>07 · Document detail</title>
+<link rel="stylesheet" href="../tokens.css">
+<style>
+  a { color: inherit; text-decoration: none; }
+  .top { background: var(--navy); color: var(--white); padding: 52px var(--s4) var(--s5); }
+  .nav { display: flex; justify-content: space-between; margin-bottom: var(--s5); }
+  .ib { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: rgba(255,255,255,.08); color: var(--white); }
+  .doc { display: flex; align-items: center; gap: var(--s3); padding: 0 var(--s2); }
+  .file { width: 44px; height: 44px; border-radius: var(--r-sm); background: #FDECEC; color: #C62828; display: grid; place-items: center; font-size: 11px; font-weight: 700; flex: none; }
+  .doc h1 { font-size: 20px; line-height: 26px; font-weight: 600; }
+  .doc p { font-size: 13px; color: var(--gray); margin-top: 2px; }
+  .prog { margin: var(--s5) var(--s2) 0; }
+  .bar { height: 6px; border-radius: 3px; background: rgba(255,255,255,.12); }
+  .bar span { display: block; height: 100%; width: 33%; border-radius: 3px; background: var(--green); }
+  .prog p { display: flex; justify-content: space-between; font-size: 13px; margin-top: 8px; color: var(--gray); }
+  .prog b { color: var(--white); font-weight: 600; }
+  .prog .exp { color: #FFC857; }
+
+  .scroll { flex: 1; overflow-y: auto; padding: var(--s5) var(--s4) 120px; }
+  .label { font-size: 16px; font-weight: 600; color: var(--navy); margin: 0 var(--s1) var(--s3); }
+  .list { background: var(--white); border-radius: var(--r-lg); }
+  .rcp { display: flex; align-items: center; gap: var(--s3); padding: 14px var(--s4); }
+  .rcp + .rcp { border-top: 1px solid var(--bg); }
+  .av { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; font-weight: 600; font-size: 14px; flex: none; position: relative; background: var(--bg); color: var(--navy); }
+  .av i { position: absolute; right: -2px; bottom: -2px; width: 16px; height: 16px; border-radius: 50%; border: 2px solid var(--white); display: grid; place-items: center; }
+  .i-done { background: var(--chip-ok); } .i-wait { background: #E9A23B; }
+  .rcp .who { flex: 1; min-width: 0; }
+  .rcp .nm { font-weight: 600; font-size: 15px; line-height: 20px; color: var(--ink); }
+  .rcp .st { font-size: 13px; color: var(--gray); margin-top: 2px; }
+  .ord { font-size: 12px; font-weight: 600; color: var(--gray); }
+  .meta { text-align: center; font-size: 13px; color: var(--gray); margin-top: var(--s4); }
+
+  .bottom { position: absolute; left: 0; right: 0; bottom: 0; background: var(--white); border-top: 1px solid var(--line); padding: var(--s3) var(--s4) 34px; display: flex; gap: var(--s3); }
+  .bottom .btn { height: 52px; }
+  .bottom .sq { flex: none; width: 52px; padding: 0; }
+</style>
+</head>
+<body>
+<main class="device">
+  <header class="top">
+    <div class="nav">
+      <a class="ib" href="05-dashboard.html" aria-label="Back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m15 18-6-6 6-6"/></svg></a>
+      <a class="ib" href="08-actions.html" aria-label="More actions"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg></a>
+    </div>
+    <div class="doc">
+      <span class="file">PDF</span>
+      <div>
+        <h1>Service Agreement.pdf</h1>
+        <p>Partially Done · 4 pages</p>
+      </div>
+    </div>
+    <div class="prog">
+      <div class="bar"><span></span></div>
+      <p><span><b>1 of 3</b> signed</span><span class="exp">Expires in 1 day</span></p>
+    </div>
+  </header>
+
+  <div class="scroll">
+    <p class="label">Recipients</p>
+    <section class="list">
+      <div class="rcp">
+        <span class="av">MK<i class="i-done"></i></span>
+        <div class="who"><p class="nm">Meera K</p><p class="st">Signed · 20 Nov</p></div>
+        <span class="ord">1</span>
+      </div>
+      <div class="rcp">
+        <span class="av">RM<i class="i-wait"></i></span>
+        <div class="who"><p class="nm">Rahul M</p><p class="st">Waiting to sign</p></div>
+        <span class="ord">2</span>
+      </div>
+      <div class="rcp">
+        <span class="av">LT</span>
+        <div class="who"><p class="nm">Legal team</p><p class="st">Receives a copy</p></div>
+        <span class="ord">3</span>
+      </div>
+    </section>
+    <p class="meta">Sent 19 Nov 2026 · Expires 26 Nov 2026</p>
+  </div>
+
+  <div class="bottom">
+    <button class="btn btn-secondary sq" aria-label="Download"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/></svg></button>
+    <a class="btn btn-primary" href="26-viewer.html">View document</a>
+  </div>
+  <span class="home-ind"></span>
+</main>
+</body>
+</html>

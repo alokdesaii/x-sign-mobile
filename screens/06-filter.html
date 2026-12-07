@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>06 · Advance search</title>
+<link rel="stylesheet" href="../tokens.css">
+<style>
+  .bgapp { position: absolute; inset: 0; width: 390px; height: 844px; border: 0; pointer-events: none; }
+  .scrim { position: absolute; inset: 0; background: rgba(0,23,65,.45); }
+  .sheet { position: absolute; left: 0; right: 0; bottom: 0; background: var(--white); border-radius: 24px 24px 0 0; padding: 8px var(--s5) 34px; max-height: 86%; display: flex; flex-direction: column; animation: up .25s ease-out; }
+  @keyframes up { from { transform: translateY(100%); } }
+  @media (prefers-reduced-motion: reduce) { .sheet { animation: none; } }
+  .grab { width: 36px; height: 4px; border-radius: 2px; background: var(--line); margin: 0 auto var(--s4); }
+  .head { display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--s2); }
+  .close { width: 36px; height: 36px; border-radius: 50%; border: 0; background: var(--bg); color: var(--navy); display: grid; place-items: center; cursor: pointer; text-decoration: none; }
+  .body { overflow-y: auto; }
+  .group { padding: var(--s4) 0; }
+  .group + .group { border-top: 1px solid var(--bg); }
+  .label { font-size: 14px; font-weight: 600; color: var(--navy); margin-bottom: var(--s3); }
+  .pills { display: flex; flex-wrap: wrap; gap: var(--s2); }
+  .pill { height: 36px; padding: 0 14px; border-radius: 18px; border: 1px solid var(--line); background: var(--white); font: 500 14px Inter; color: var(--ink); cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+  .pill[aria-pressed=true] { background: var(--navy); border-color: var(--navy); color: var(--white); }
+  .pill .d { width: 8px; height: 8px; border-radius: 50%; }
+  .dates { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s3); margin-top: var(--s3); }
+  .dates label { font-size: 12px; color: var(--gray); display: flex; flex-direction: column; gap: 4px; }
+  .dates input, select { height: 48px; border: 1px solid var(--line); border-radius: var(--r-md); padding: 0 var(--s3); font: 15px Inter; color: var(--ink); background: var(--white); width: 100%; }
+  select { appearance: none; background: var(--white) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%23001741' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 12px center; padding-right: 40px; }
+  .foot { display: flex; gap: var(--s3); padding-top: var(--s4); border-top: 1px solid var(--bg); }
+  .foot .btn { flex: 1; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main class="device">
+  <iframe class="bgapp" src="05-dashboard.html" tabindex="-1" aria-hidden="true"></iframe>
+  <a class="scrim" href="05-dashboard.html" aria-label="Close"></a>
+
+  <section class="sheet" role="dialog" aria-modal="true" aria-labelledby="t">
+    <div class="grab"></div>
+    <div class="head">
+      <h2 class="h2" id="t" style="color:var(--navy)">Advance search</h2>
+      <a class="close" href="05-dashboard.html" aria-label="Close">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </a>
+    </div>
+
+    <div class="body">
+      <div class="group">
+        <p class="label">Date</p>
+        <div class="pills" data-single id="date">
+          <button class="pill" aria-pressed="false">Today</button>
+          <button class="pill" aria-pressed="true">Last 7 days</button>
+          <button class="pill" aria-pressed="false">Last 30 days</button>
+          <button class="pill" aria-pressed="false" data-custom>Custom range</button>
+        </div>
+        <div class="dates" id="range" hidden>
+          <label>From<input type="date" value="2026-11-01"></label>
+          <label>To<input type="date" value="2026-11-25"></label>
+        </div>
+      </div>
+
+      <div class="group">
+        <p class="label">Status</p>
+        <div class="pills" id="status">
+          <button class="pill" aria-pressed="false"><span class="d" style="background:#A36A00"></span>Pending</button>
+          <button class="pill" aria-pressed="false"><span class="d" style="background:#2F5BD3"></span>Partially Done</button>
+          <button class="pill" aria-pressed="false"><span class="d" style="background:#1B8A4B"></span>Signature Done</button>
+          <button class="pill" aria-pressed="false"><span class="d" style="background:#C62828"></span>Declined</button>
+          <button class="pill" aria-pressed="false"><span class="d" style="background:#C62828"></span>Failed</button>
+        </div>
+      </div>
+
+      <div class="group">
+        <p class="label">User</p>
+        <select aria-label="Select user">
+          <option>All users</option>
+          <option>Priya S</option>
+          <option>Rahul M</option>
+          <option>Meera K</option>
+          <option>Finance team</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="foot">
+      <button class="btn btn-secondary" id="reset">Reset</button>
+      <a class="btn btn-primary" href="05-dashboard.html" id="apply">Show results</a>
+    </div>
+  </section>
+  <span class="home-ind"></span>
+</main>
+
+<script>
+  const date = document.getElementById('date');
+  date.querySelectorAll('.pill').forEach(p => p.onclick = () => {
+    date.querySelectorAll('.pill').forEach(x => x.setAttribute('aria-pressed', x === p));
+    document.getElementById('range').hidden = !p.hasAttribute('data-custom');
+  });
+  document.querySelectorAll('#status .pill').forEach(p => p.onclick = () => { p.setAttribute('aria-pressed', p.getAttribute('aria-pressed') !== 'true'); count(); });
+  const count = () => { const n = document.querySelectorAll('#status [aria-pressed=true]').length; document.getElementById('apply').textContent = n ? `Show results (${n} status${n > 1 ? 'es' : ''})` : 'Show results'; };
+  document.getElementById('reset').onclick = () => {
+    document.querySelectorAll('#status .pill').forEach(p => p.setAttribute('aria-pressed', 'false'));
+    date.querySelectorAll('.pill').forEach((p, i) => p.setAttribute('aria-pressed', i === 1));
+    document.getElementById('range').hidden = true; document.querySelector('select').selectedIndex = 0; count();
+  };
+</script>
+</body>
+</html>

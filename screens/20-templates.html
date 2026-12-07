@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>20 · Templates</title>
+<link rel="stylesheet" href="../tokens.css">
+<style>
+  a { color: inherit; text-decoration: none; }
+  .top { background: var(--navy); color: var(--white); padding: 52px var(--s4) var(--s5); display: flex; align-items: center; justify-content: space-between; }
+  .top h1 { font-size: 24px; font-weight: 600; }
+  .add { width: 40px; height: 40px; border-radius: 50%; background: var(--green); color: var(--navy); display: grid; place-items: center; }
+  .scroll { flex: 1; overflow-y: auto; padding: var(--s4) var(--s4) 120px; }
+  .search { margin-bottom: var(--s4); }
+  .list { background: var(--white); border-radius: var(--r-lg); }
+  .t { display: flex; align-items: center; gap: var(--s3); padding: 14px var(--s4); }
+  .t + .t { border-top: 1px solid var(--bg); }
+  .ic { width: 40px; height: 40px; border-radius: var(--r-sm); background: var(--bg); color: var(--navy); display: grid; place-items: center; flex: none; }
+  .t div { flex: 1; min-width: 0; }
+  .t p { font-size: 15px; font-weight: 600; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .t small { font-size: 12px; color: var(--gray); }
+  .more { width: 32px; height: 32px; border: 0; background: none; color: var(--gray); display: grid; place-items: center; cursor: pointer; }
+
+  .tabbar { position: absolute; left: 0; right: 0; bottom: 0; height: 84px; background: var(--white); border-top: 1px solid var(--line); display: flex; padding: 8px 8px 0; }
+  .tabbar a { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 11px; font-weight: 500; color: var(--gray); }
+  .tabbar a.on { color: var(--navy); font-weight: 600; }
+  .tabbar .new { width: 52px; height: 52px; margin-top: -22px; border-radius: 50%; background: var(--green); color: var(--navy); display: grid; place-items: center; box-shadow: 0 6px 16px rgba(0,23,65,.2); border: 4px solid var(--white); }
+
+  .scrim { position: absolute; inset: 0; background: rgba(0,23,65,.45); }
+  .sheet { position: absolute; left: 0; right: 0; bottom: 0; background: var(--white); border-radius: 24px 24px 0 0; padding: 8px var(--s5) 34px; animation: up .25s ease-out; }
+  @keyframes up { from { transform: translateY(100%); } }
+  @media (prefers-reduced-motion: reduce) { .sheet { animation: none; } }
+  .grab { width: 36px; height: 4px; border-radius: 2px; background: var(--line); margin: 0 auto var(--s4); }
+  .sheet h2 { font-size: 18px; font-weight: 600; color: var(--navy); }
+  .sheet .sub { font-size: 13px; color: var(--gray); margin: 2px 0 var(--s3); }
+  .menu a, .menu button { width: 100%; display: flex; align-items: center; gap: var(--s4); padding: 14px 0; border: 0; background: none; font: 500 16px Inter; color: var(--ink); cursor: pointer; text-align: left; }
+  .menu > * + * { border-top: 1px solid var(--bg); }
+  .menu .mi { width: 40px; height: 40px; border-radius: var(--r-md); background: var(--bg); color: var(--navy); display: grid; place-items: center; flex: none; }
+  .menu .danger { color: var(--chip-bad); }
+  .menu .danger .mi { background: var(--chip-bad-bg); color: var(--chip-bad); }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main class="device">
+  <header class="top">
+    <h1>Templates</h1>
+    <a class="add" href="10-upload.html" aria-label="New template"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></a>
+  </header>
+
+  <div class="scroll">
+    <label class="field search">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="q" type="search" placeholder="Search templates" aria-label="Search templates">
+    </label>
+    <section class="list" id="list"></section>
+  </div>
+
+  <nav class="tabbar" aria-label="Main">
+    <a href="05-dashboard.html"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Home</a>
+    <a class="on" href="20-templates.html"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>Templates</a>
+    <a href="27-new-type.html" aria-label="New document"><span class="new"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></a>
+    <a href="09-notifications.html"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>Alerts</a>
+    <a href="21-profile.html"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Profile</a>
+  </nav>
+
+  <div id="sw" hidden>
+    <div class="scrim" id="scrim"></div>
+    <section class="sheet" role="dialog" aria-modal="true" aria-labelledby="st">
+      <div class="grab"></div>
+      <h2 id="st">NDA – Standard</h2>
+      <p class="sub" id="ss">2 roles · 3 pages</p>
+      <div class="menu">
+        <a href="11-recipients.html"><span class="mi"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 12h12m0 0-4-4m4 4-4 4M20 4v16"/></svg></span>Use template</a>
+        <a href="12-fields.html"><span class="mi"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></span>Edit template</a>
+        <button class="danger" id="del"><span class="mi"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg></span>Delete template</button>
+      </div>
+    </section>
+  </div>
+  <span class="home-ind"></span>
+</main>
+<script>
+  const T = [
+    { n: 'NDA – Standard', s: '2 roles · 3 pages', u: 'Updated 24 Nov' },
+    { n: 'Offer Letter', s: '1 role · 2 pages', u: 'Updated 20 Nov' },
+    { n: 'Vendor Onboarding', s: '3 roles · 6 pages', u: 'Updated 14 Nov' },
+    { n: 'Service Agreement', s: '2 roles · 4 pages', u: 'Updated 2 Nov' },
+    { n: 'Expense Approval', s: '2 roles · 1 page', u: 'Updated 28 Oct' },
+  ];
+  const doc = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>';
+  const dots = '<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg>';
+  const render = () => {
+    const k = q.value.toLowerCase();
+    list.innerHTML = T.filter(t => t.n.toLowerCase().includes(k)).map(t => `<div class="t"><span class="ic">${doc}</span><div><p>${t.n}</p><small>${t.s} · ${t.u}</small></div><button class="more" aria-label="Actions for ${t.n}" data-n="${t.n}">${dots}</button></div>`).join('');
+    list.querySelectorAll('.more').forEach(b => b.onclick = () => { const t = T.find(x => x.n === b.dataset.n); st.textContent = t.n; ss.textContent = t.s; sw.hidden = false; });
+  };
+  q.oninput = render; scrim.onclick = () => sw.hidden = true; del.onclick = () => sw.hidden = true;
+  render();
+  if (new URLSearchParams(location.search).has('menu')) sw.hidden = false;
+</script>
+</body>
+</html>

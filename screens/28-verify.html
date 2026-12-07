@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>28 · Account verification</title>
+<link rel="stylesheet" href="../tokens.css">
+<style>
+  a { color: inherit; text-decoration: none; }
+  .top { background: var(--navy); color: var(--white); padding: 60px var(--s5) 40px; }
+  .top img { height: 28px; display: block; margin-bottom: var(--s6); }
+  .top h1 { font-size: 24px; line-height: 30px; font-weight: 600; }
+  .top p { font-size: 15px; color: var(--gray); margin-top: 6px; }
+  .body { flex: 1; padding: var(--s5) var(--s4) 120px; display: flex; flex-direction: column; gap: var(--s4); }
+  label { font-size: 13px; color: var(--gray); display: flex; flex-direction: column; gap: 6px; }
+  input { height: 52px; border: 1px solid var(--line); border-radius: var(--r-md); padding: 0 var(--s4); font: 16px Inter; color: var(--ink); background: var(--white); outline: none; }
+  input:focus { border-color: var(--navy); }
+  input[readonly] { background: var(--bg); color: var(--gray); }
+  .rules { display: flex; flex-direction: column; gap: 6px; margin-top: -4px; }
+  .rules li { list-style: none; display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--gray); }
+  .rules li::before { content: ''; width: 16px; height: 16px; border-radius: 50%; border: 1.5px solid var(--line); flex: none; box-sizing: border-box; }
+  .rules li.ok { color: #1B8A4B; }
+  .rules li.ok::before { border: 0; background: #1B8A4B url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 12 4 4 8-9'/%3E%3C/svg%3E") center/10px no-repeat; }
+  .err { font-size: 13px; color: var(--chip-bad); margin-top: -8px; }
+  .bottom { position: absolute; left: 0; right: 0; bottom: 0; padding: var(--s3) var(--s4) 34px; }
+
+  .done { position: absolute; inset: 0; background: var(--white); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 0 var(--s6) 120px; gap: 8px; }
+  .done .tick { width: 72px; height: 72px; border-radius: 50%; background: #E3F8EC; color: #1B8A4B; display: grid; place-items: center; margin-bottom: var(--s3); }
+  .done h2 { font-size: 22px; font-weight: 600; color: var(--navy); }
+  .done p { font-size: 15px; line-height: 22px; color: var(--gray); }
+  .done .btn { position: absolute; left: var(--s4); right: var(--s4); bottom: 34px; width: auto; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main class="device">
+  <header class="top">
+    <img src="../assets/logo.svg" alt="X-Sign">
+    <h1>Verify your account</h1>
+    <p>Welcome, Rahul M. Set a password to get started.</p>
+  </header>
+
+  <div class="body">
+    <label>Email<input value="rahul.m@example.com" readonly></label>
+    <label>New password<input type="password" id="p1" placeholder="Create a password"></label>
+    <ul class="rules">
+      <li id="r1">At least 8 characters</li>
+      <li id="r2">One number</li>
+      <li id="r3">One uppercase letter</li>
+    </ul>
+    <label>Confirm password<input type="password" id="p2" placeholder="Re-enter password"></label>
+    <p class="err" id="err" hidden>Passwords don't match.</p>
+  </div>
+
+  <div class="bottom"><button class="btn btn-primary" id="go" disabled>Activate account</button></div>
+
+  <section class="done" id="done" hidden>
+    <span class="tick"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></span>
+    <h2>Account verified</h2>
+    <p>Your password is set. Log in to start sending and signing.</p>
+    <a class="btn btn-primary" href="02-sign-in.html">Go to login</a>
+  </section>
+  <span class="home-ind"></span>
+</main>
+<script>
+  const check = () => {
+    const v = p1.value, ok = [v.length >= 8, /\d/.test(v), /[A-Z]/.test(v)];
+    [r1, r2, r3].forEach((r, i) => r.classList.toggle('ok', ok[i]));
+    const mis = p2.value && p2.value !== v;
+    err.hidden = !mis;
+    go.disabled = !(ok.every(Boolean) && p2.value === v);
+  };
+  p1.oninput = p2.oninput = check;
+  go.onclick = () => done.hidden = false;
+  if (new URLSearchParams(location.search).has('done')) done.hidden = false;
+</script>
+</body>
+</html>

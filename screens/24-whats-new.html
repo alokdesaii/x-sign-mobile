@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>24 · What's new</title>
+<link rel="stylesheet" href="../tokens.css">
+<style>
+  a { color: inherit; text-decoration: none; }
+  .top { background: var(--navy); color: var(--white); padding: 52px var(--s4) var(--s5); display: flex; align-items: center; gap: var(--s3); }
+  .ib { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: rgba(255,255,255,.08); color: var(--white); flex: none; }
+  .top h1 { font-size: 20px; font-weight: 600; }
+  .scroll { flex: 1; overflow-y: auto; padding: var(--s5) var(--s4) 60px; display: flex; flex-direction: column; gap: var(--s4); }
+  .rel { background: var(--white); border-radius: var(--r-lg); padding: var(--s4); }
+  .rel header { display: flex; align-items: center; gap: var(--s2); margin-bottom: var(--s3); }
+  .rel h2 { font-size: 16px; font-weight: 600; color: var(--navy); }
+  .rel time { margin-left: auto; font-size: 12px; color: var(--gray); }
+  .new { font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 10px; background: #E3F8EC; color: #1B8A4B; }
+  .rel ul { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+  .rel li { display: flex; gap: 10px; font-size: 14px; line-height: 20px; color: var(--ink); }
+  .rel li::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--line); margin-top: 7px; flex: none; }
+  .rel.latest li::before { background: var(--green); }
+
+</style>
+</head>
+<body>
+<main class="device">
+  <header class="top">
+    <a class="ib" href="21-profile.html" aria-label="Back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m15 18-6-6 6-6"/></svg></a>
+    <h1>What's new</h1>
+  </header>
+
+  <div class="scroll">
+    <section class="rel latest">
+      <header><h2>Version 2.0</h2><span class="new">New</span><time>26 Nov 2026</time></header>
+      <ul>
+        <li>Brand-new mobile app — send and sign on the go</li>
+        <li>Draw, type or upload your signature</li>
+        <li>Guided signing jumps you to each field</li>
+      </ul>
+    </section>
+    <section class="rel">
+      <header><h2>Version 1.4</h2><time>10 Oct 2026</time></header>
+      <ul>
+        <li>Password-protect documents</li>
+        <li>Update expiry date after sending</li>
+      </ul>
+    </section>
+    <section class="rel">
+      <header><h2>Version 1.3</h2><time>2 Sep 2026</time></header>
+      <ul>
+        <li>Company stamp field</li>
+        <li>Certificate of completion</li>
+      </ul>
+    </section>
+  </div>
+
+  <span class="home-ind"></span>
+</main>
+</body>
+</html>

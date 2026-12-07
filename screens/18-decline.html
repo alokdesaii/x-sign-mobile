@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>18 · Decline</title>
+<link rel="stylesheet" href="../tokens.css">
+<style>
+  a { color: inherit; text-decoration: none; }
+  .bgapp { position: absolute; inset: 0; width: 390px; height: 844px; border: 0; pointer-events: none; }
+  .scrim { position: absolute; inset: 0; background: rgba(0,23,65,.45); }
+  .sheet { position: absolute; left: 0; right: 0; bottom: 0; background: var(--white); border-radius: 24px 24px 0 0; padding: 8px var(--s5) 34px; display: flex; flex-direction: column; gap: var(--s4); animation: up .25s ease-out; }
+  @keyframes up { from { transform: translateY(100%); } }
+  @media (prefers-reduced-motion: reduce) { .sheet { animation: none; } }
+  .grab { width: 36px; height: 4px; border-radius: 2px; background: var(--line); margin: 0 auto; }
+  .sheet h2 { font-size: 18px; font-weight: 600; color: var(--navy); }
+  .sheet .sub { font-size: 14px; line-height: 20px; color: var(--gray); margin-top: -8px; }
+  label { font-size: 13px; color: var(--gray); display: flex; flex-direction: column; gap: 6px; }
+  textarea { height: 120px; border: 1px solid var(--line); border-radius: var(--r-md); padding: 14px var(--s4); font: 16px/22px Inter; color: var(--ink); resize: none; outline: none; }
+  textarea:focus { border-color: var(--navy); }
+  .row2 { display: flex; gap: var(--s3); }
+  .row2 .btn { flex: 1; }
+  .btn-danger { background: var(--chip-bad); color: var(--white); }
+
+  .done { position: absolute; inset: 0; background: var(--white); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 0 var(--s6); gap: 8px; }
+  .done .ic { width: 72px; height: 72px; border-radius: 50%; background: var(--chip-bad-bg); color: var(--chip-bad); display: grid; place-items: center; margin-bottom: var(--s3); }
+  .done h2 { font-size: 22px; font-weight: 600; color: var(--navy); }
+  .done p { font-size: 15px; line-height: 22px; color: var(--gray); }
+  .done .btn { position: absolute; left: var(--s4); right: var(--s4); bottom: 34px; width: auto; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main class="device">
+  <iframe class="bgapp" src="16-signing.html" tabindex="-1" aria-hidden="true"></iframe>
+  <a class="scrim" href="16-signing.html" aria-label="Close"></a>
+
+  <section class="sheet" role="dialog" aria-modal="true" aria-labelledby="t">
+    <div class="grab"></div>
+    <h2 id="t">Decline to sign?</h2>
+    <p class="sub">Priya S will be notified and the envelope will be marked as declined.</p>
+    <label>Reason<textarea id="why" maxlength="300" placeholder="Let the sender know why"></textarea></label>
+    <div class="row2">
+      <a class="btn btn-secondary" href="16-signing.html">Cancel</a>
+      <button class="btn btn-danger" id="go" disabled>Decline</button>
+    </div>
+  </section>
+
+  <section class="done" id="done" hidden>
+    <span class="ic"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></span>
+    <h2>You declined to sign</h2>
+    <p>We've let Priya S know. You can close this page.</p>
+    <a class="btn btn-secondary" href="15-invite.html">Done</a>
+  </section>
+  <span class="home-ind"></span>
+</main>
+<script>
+  why.oninput = () => go.disabled = !why.value.trim();
+  go.onclick = () => done.hidden = false;
+  if (new URLSearchParams(location.search).has('done')) done.hidden = false;
+</script>
+</body>
+</html>

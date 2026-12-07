@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>14 · Review &amp; send</title>
+<link rel="stylesheet" href="../tokens.css">
+<style>
+  a { color: inherit; text-decoration: none; }
+  .top { background: var(--navy); color: var(--white); padding: 52px var(--s4) var(--s5); display: flex; align-items: center; gap: var(--s3); }
+  .ib { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: rgba(255,255,255,.08); color: var(--white); flex: none; }
+  .top h1 { flex: 1; font-size: 20px; font-weight: 600; }
+
+  .scroll { flex: 1; overflow-y: auto; padding: var(--s5) var(--s4) 120px; }
+  .sec { display: flex; justify-content: space-between; align-items: baseline; margin: 0 var(--s1) var(--s2); }
+  .sec p { font-size: 13px; font-weight: 600; color: var(--gray); }
+  .sec a { font-size: 14px; font-weight: 600; color: var(--navy); }
+  .card { background: var(--white); border-radius: var(--r-lg); margin-bottom: var(--s5); }
+  .row { display: flex; align-items: center; gap: var(--s3); padding: 12px var(--s4); }
+  .row + .row { border-top: 1px solid var(--bg); }
+  .tile { width: 36px; height: 36px; border-radius: var(--r-sm); background: #FDECEC; color: #C62828; display: grid; place-items: center; font-size: 10px; font-weight: 700; flex: none; }
+  .tile.DOC { background: #E6EEFF; color: #2F5BD3; }
+  .av { width: 36px; height: 36px; border-radius: 50%; background: var(--bg); color: var(--navy); display: grid; place-items: center; font-weight: 600; font-size: 13px; flex: none; }
+  .grow { flex: 1; min-width: 0; }
+  .grow p { font-size: 15px; font-weight: 500; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .grow small { display: block; font-size: 12px; color: var(--gray); }
+  .num { font-size: 12px; font-weight: 600; color: var(--gray); }
+  .kv { padding: 12px var(--s4); }
+  .kv + .kv { border-top: 1px solid var(--bg); }
+  .kv small { display: block; font-size: 12px; color: var(--gray); }
+  .kv p { font-size: 15px; color: var(--ink); margin-top: 2px; }
+
+  .bottom { position: absolute; left: 0; right: 0; bottom: 0; background: var(--white); border-top: 1px solid var(--line); padding: var(--s3) var(--s4) 34px; }
+
+  .done { position: absolute; inset: 0; background: var(--white); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 0 var(--s6); gap: 8px; }
+  .done .tick { width: 72px; height: 72px; border-radius: 50%; background: #E3F8EC; color: #1B8A4B; display: grid; place-items: center; margin-bottom: var(--s3); }
+  .done h2 { font-size: 22px; font-weight: 600; color: var(--navy); }
+  .done p { font-size: 15px; color: var(--gray); line-height: 22px; }
+  .done .acts { position: absolute; left: var(--s4); right: var(--s4); bottom: 34px; display: flex; flex-direction: column; gap: var(--s3); }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main class="device">
+  <header class="top">
+    <a class="ib" href="13-message.html" aria-label="Back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m15 18-6-6 6-6"/></svg></a>
+    <h1>Review &amp; send</h1>
+  </header>
+
+  <div class="scroll">
+    <div class="sec"><p>Documents · 2</p><a href="10-upload.html?demo">Edit</a></div>
+    <section class="card">
+      <div class="row"><span class="tile">PDF</span><div class="grow"><p>Service Agreement.pdf</p><small>4 pages · 3 fields</small></div></div>
+      <div class="row"><span class="tile DOC">DOC</span><div class="grow"><p>Annexure A.docx</p><small>2 pages · 1 field</small></div></div>
+    </section>
+
+    <div class="sec"><p>Recipients · in order</p><a href="11-recipients.html">Edit</a></div>
+    <section class="card">
+      <div class="row"><span class="av">MK</span><div class="grow"><p>Meera K</p><small>Needs to sign</small></div><span class="num">1</span></div>
+      <div class="row"><span class="av">RM</span><div class="grow"><p>Rahul M</p><small>Needs to sign</small></div><span class="num">2</span></div>
+      <div class="row"><span class="av">LT</span><div class="grow"><p>Legal team</p><small>Receives a copy</small></div><span class="num">3</span></div>
+    </section>
+
+    <div class="sec"><p>Message</p><a href="13-message.html">Edit</a></div>
+    <section class="card">
+      <div class="kv"><small>Subject</small><p>Please sign: Service Agreement.pdf</p></div>
+      <div class="kv"><small>Expires on</small><p>03 Dec 2026</p></div>
+    </section>
+  </div>
+
+  <div class="bottom"><button class="btn btn-primary" id="send">Send envelope</button></div>
+
+  <section class="done" id="done" hidden>
+    <span class="tick"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></span>
+    <h2>Envelope sent</h2>
+    <p>Meera K will be asked to sign first. We'll notify you as each person signs.</p>
+    <div class="acts">
+      <a class="btn btn-primary" href="07-document-detail.html">View envelope</a>
+      <a class="btn btn-secondary" href="05-dashboard.html">Back to home</a>
+    </div>
+  </section>
+  <span class="home-ind"></span>
+</main>
+<script>
+  send.onclick = () => done.hidden = false;
+  if (new URLSearchParams(location.search).has('sent')) done.hidden = false;
+</script>
+</body>
+</html>

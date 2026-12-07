@@ -1,0 +1,55 @@
+/* X-Sign mobile v2 — tokens mirror Figma variables */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap");
+
+:root {
+  --navy: #001741;        /* xirni/blue */
+  --green: #00DC8D;       /* xirni/green */
+  --gray: #8096B2;        /* gray */
+  --ink: #212121;         /* ficoy black */
+  --ink-2: #2B2B2B;       /* xirni/black */
+  --white: #FFFFFF;
+  --bg: #F4F6FA;
+  --line: #DDE3EC;
+  --chip-ok-bg: #E3F8EC;  --chip-ok: #1B8A4B;
+  --chip-bad-bg: #FDECEC; --chip-bad: #C62828;
+  --chip-wait-bg: #FFF4DC; --chip-wait: #A36A00;
+
+  --r-sm: 0; --r-md: 0; --r-lg: 0; /* xirni: sharp corners on fields, cards, buttons, tiles */
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px;
+}
+
+* { box-sizing: border-box; margin: 0; }
+html { background: #c9ced8; }
+body { font-family: Inter, system-ui, sans-serif; color: var(--ink); -webkit-font-smoothing: antialiased; }
+
+/* 390×844 device frame */
+.device { width: 390px; height: 844px; margin: 24px auto; position: relative; overflow: hidden; background: var(--bg); display: flex; flex-direction: column; }
+
+/* type */
+.h1 { font-size: 24px; font-weight: 600; line-height: 32px; }
+.h2 { font-size: 20px; font-weight: 600; line-height: 28px; }
+.body { font-size: 16px; line-height: 24px; }
+.small { font-size: 14px; line-height: 20px; }
+.muted { color: var(--gray); }
+
+/* buttons */
+.btn { display: flex; align-items: center; justify-content: center; height: 52px; padding: 0 var(--s5); border-radius: var(--r-md); border: 0; font: 600 16px/24px Inter, sans-serif; cursor: pointer; text-decoration: none; width: 100%; }
+.btn-primary { background: var(--green); color: var(--navy); }
+.btn-secondary { background: var(--white); color: var(--navy); border: 1px solid var(--line); }
+.btn:active { transform: scale(.98); }
+
+.btn:disabled { opacity: .5; cursor: default; transform: none; }
+.link { color: var(--navy); font-weight: 500; text-decoration: underline; background: none; border: 0; padding: 0; font: inherit; cursor: pointer; }
+
+/* inputs */
+.field { position: relative; display: block; }
+.field input { width: 100%; height: 52px; border: 1px solid var(--line); border-radius: var(--r-md); padding: 0 48px 0 var(--s4); font: 16px Inter, sans-serif; color: var(--ink); background: var(--white); outline: none; }
+.field input:focus { border-color: var(--navy); }
+.field input[readonly] { background: var(--bg); color: var(--gray); }
+.field.error input { border-color: var(--chip-bad); }
+.field .icon { position: absolute; right: 14px; top: 14px; width: 24px; height: 24px; color: var(--navy); background: none; border: 0; padding: 0; cursor: pointer; }
+.field-msg { font-size: 13px; line-height: 18px; color: var(--chip-bad); margin-top: 6px; }
+
+/* home indicator */
+.home-ind { position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%); width: 134px; height: 5px; border-radius: 3px; background: var(--ink); }
+.home-ind.light { background: var(--white); }

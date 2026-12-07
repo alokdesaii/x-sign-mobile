@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>10 · Upload</title>
+<link rel="stylesheet" href="../tokens.css">
+<style>
+  a { color: inherit; text-decoration: none; }
+  .top { background: var(--navy); color: var(--white); padding: 52px var(--s4) var(--s5); }
+  .nav { display: flex; align-items: center; gap: var(--s3); }
+  .ib { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: rgba(255,255,255,.08); color: var(--white); flex: none; }
+  .nav h1 { flex: 1; font-size: 20px; font-weight: 600; }
+  .steps { display: flex; gap: 6px; margin-top: var(--s5); }
+  .steps i { flex: 1; height: 4px; border-radius: 2px; background: rgba(255,255,255,.15); }
+  .steps i.on { background: var(--green); }
+  .stepl { font-size: 13px; color: var(--gray); margin-top: 8px; }
+  .stepl b { color: var(--white); font-weight: 600; }
+
+  .scroll { flex: 1; overflow-y: auto; padding: var(--s5) var(--s4) 120px; }
+  .drop { display: block; background: var(--white); border: 1.5px dashed var(--line); border-radius: var(--r-lg); padding: 36px var(--s5); text-align: center; cursor: pointer; }
+  .drop .ic { width: 56px; height: 56px; border-radius: 50%; background: var(--bg); color: var(--navy); display: grid; place-items: center; margin: 0 auto var(--s3); }
+  .drop h2 { font-size: 16px; font-weight: 600; color: var(--navy); }
+  .drop p { font-size: 13px; color: var(--gray); margin-top: 4px; }
+  .drop input { display: none; }
+  .label { font-size: 13px; font-weight: 600; color: var(--gray); margin: var(--s5) var(--s1) var(--s2); }
+  .list { background: var(--white); border-radius: var(--r-lg); }
+  .f { display: flex; align-items: center; gap: var(--s3); padding: 12px var(--s4); }
+  .f + .f { border-top: 1px solid var(--bg); }
+  .tile { width: 40px; height: 40px; border-radius: var(--r-sm); background: #FDECEC; color: #C62828; display: grid; place-items: center; font-size: 10px; font-weight: 700; flex: none; }
+  .tile.DOC { background: #E6EEFF; color: #2F5BD3; }
+  .f .nm { flex: 1; min-width: 0; }
+  .f .nm p { font-size: 15px; font-weight: 500; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .f .nm small { font-size: 12px; color: var(--gray); }
+  .x { width: 32px; height: 32px; border: 0; border-radius: 50%; background: var(--bg); color: var(--gray); display: grid; place-items: center; cursor: pointer; flex: none; }
+  .tpl { display: flex; align-items: center; justify-content: center; gap: 6px; margin-top: var(--s4); font-size: 14px; font-weight: 600; color: var(--navy); }
+
+  .bottom { position: absolute; left: 0; right: 0; bottom: 0; background: var(--white); border-top: 1px solid var(--line); padding: var(--s3) var(--s4) 34px; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main class="device">
+  <header class="top">
+    <div class="nav">
+      <a class="ib" href="05-dashboard.html" aria-label="Close"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></a>
+      <h1>New envelope</h1>
+    </div>
+    <div class="steps"><i class="on"></i><i></i><i></i><i></i></div>
+    <p class="stepl"><b>Step 1 of 4</b> · Add documents</p>
+  </header>
+
+  <div class="scroll">
+    <label class="drop">
+      <input type="file" id="pick" multiple accept=".pdf,.doc,.docx">
+      <span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 16V4m0 0-4 4m4-4 4 4M5 20h14"/></svg></span>
+      <h2>Choose files</h2>
+      <p>PDF or Word · up to 25 MB each</p>
+    </label>
+    <a class="tpl" href="#">Use a template instead<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m9 6 6 6-6 6"/></svg></a>
+
+    <div id="sel" hidden>
+      <p class="label" id="count">Added</p>
+      <section class="list" id="files"></section>
+    </div>
+  </div>
+
+  <div class="bottom"><button class="btn btn-primary" id="next" disabled>Next</button></div>
+  <span class="home-ind"></span>
+</main>
+<script>
+  const files = [];
+  const render = () => {
+    document.getElementById('files').innerHTML = files.map((f, i) => {
+      const ext = f.name.split('.').pop().toUpperCase().startsWith('DOC') ? 'DOC' : 'PDF';
+      return `<div class="f"><span class="tile ${ext}">${ext}</span><div class="nm"><p>${f.name.replace(/</g,'&lt;')}</p><small>${f.size}</small></div><button class="x" data-i="${i}" aria-label="Remove"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>`;
+    }).join('');
+    sel.hidden = !files.length; next.disabled = !files.length;
+    count.textContent = `Added · ${files.length}`;
+    document.querySelectorAll('.x').forEach(b => b.onclick = () => { files.splice(b.dataset.i, 1); render(); });
+  };
+  pick.onchange = () => { [...pick.files].forEach(f => files.push({ name: f.name, size: (f.size / 1048576).toFixed(1) + ' MB' })); pick.value = ''; render(); };
+  const Q = new URLSearchParams(location.search), personal = Q.has('personal');
+  // ponytail: same screen, "Sign it myself" mode = 2 steps, no template link, single file
+  if (personal) {
+    document.querySelector('h1').textContent = 'Sign it myself';
+    document.querySelector('.steps').innerHTML = '<i class="on"></i><i></i>';
+    document.querySelector('.stepl').innerHTML = '<b>Step 1 of 2</b> · Add document';
+    document.querySelector('.tpl').hidden = true;
+    pick.multiple = false;
+    document.querySelector('.drop h2').textContent = 'Choose a file';
+    document.querySelector('.drop p').textContent = 'PDF or Word · up to 25 MB';
+  }
+  next.onclick = () => location.href = personal ? '32-self-sign.html' : '11-recipients.html';
+  if (Q.has('demo')) { files.push(...(personal ? [{ name: 'Lease Renewal.pdf', size: '0.8 MB' }] : [{ name: 'Service Agreement.pdf', size: '1.2 MB' }, { name: 'Annexure A.docx', size: '0.4 MB' }])); render(); }
+</script>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>09 · Notifications</title>
+<link rel="stylesheet" href="../tokens.css">
+<style>
+  a { color: inherit; text-decoration: none; }
+  .top { background: var(--navy); color: var(--white); padding: 52px var(--s4) var(--s5); display: flex; align-items: center; gap: var(--s3); }
+  .ib { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: rgba(255,255,255,.08); color: var(--white); flex: none; }
+  .top h1 { flex: 1; font-size: 20px; font-weight: 600; }
+  .mark { border: 0; background: none; color: var(--green); font: 600 14px Inter; cursor: pointer; }
+  .mark:disabled { color: var(--gray); cursor: default; }
+  .scroll { flex: 1; overflow-y: auto; padding: var(--s4) var(--s4) 120px; }
+  .label { font-size: 13px; font-weight: 600; color: var(--gray); margin: var(--s3) var(--s1) var(--s2); }
+  .list { background: var(--white); border-radius: var(--r-lg); }
+  .n { display: flex; gap: var(--s3); padding: 14px var(--s4); }
+  .n + .n { border-top: 1px solid var(--bg); }
+  .dot { width: 8px; height: 8px; border-radius: 50%; margin-top: 7px; flex: none; background: transparent; }
+  .unread .dot { background: var(--green); }
+  .n .t { flex: 1; min-width: 0; font-size: 15px; line-height: 21px; color: var(--ink); }
+  .unread .t b { font-weight: 600; }
+  .n .t b { font-weight: 500; }
+  .n small { display: block; font-size: 12px; color: var(--gray); margin-top: 2px; }
+  .empty { text-align: center; padding: 120px var(--s6) 0; }
+  .empty .ic { width: 64px; height: 64px; border-radius: 50%; background: var(--white); color: var(--gray); display: grid; place-items: center; margin: 0 auto var(--s4); }
+  .empty h2 { font-size: 18px; font-weight: 600; color: var(--navy); }
+  .empty p { font-size: 14px; color: var(--gray); margin-top: 6px; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main class="device">
+  <header class="top">
+    <a class="ib" href="05-dashboard.html" aria-label="Back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m15 18-6-6 6-6"/></svg></a>
+    <h1>Notifications</h1>
+    <button class="mark" id="mark">Mark all read</button>
+  </header>
+
+  <div class="scroll" id="feed">
+    <p class="label">Today</p>
+    <section class="list">
+      <a class="n unread" href="07-document-detail.html"><span class="dot"></span><p class="t"><b>Meera K</b> signed Service Agreement.pdf<small>10 min ago</small></p></a>
+      <a class="n unread" href="07-document-detail.html"><span class="dot"></span><p class="t"><b>NDA – Vendor.pdf</b> is waiting for your signature<small>1 h ago</small></p></a>
+    </section>
+    <p class="label">Earlier</p>
+    <section class="list">
+      <a class="n" href="07-document-detail.html"><span class="dot"></span><p class="t"><b>Offer Letter.pdf</b> is complete<small>Yesterday</small></p></a>
+      <a class="n" href="07-document-detail.html"><span class="dot"></span><p class="t"><b>Rahul M</b> declined Lease Draft.docx<small>22 Nov</small></p></a>
+      <a class="n" href="07-document-detail.html"><span class="dot"></span><p class="t"><b>Service Agreement.pdf</b> expires in 1 day<small>21 Nov</small></p></a>
+    </section>
+  </div>
+
+  <div class="empty" id="empty" hidden>
+    <span class="ic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10 21h4"/></svg></span>
+    <h2>No notifications yet</h2>
+    <p>When envelope statuses change, you'll see them here.</p>
+  </div>
+  <span class="home-ind"></span>
+</main>
+<script>
+  const mark = document.getElementById('mark');
+  const sync = () => mark.disabled = !document.querySelector('.unread');
+  mark.onclick = () => { document.querySelectorAll('.unread').forEach(n => n.classList.remove('unread')); sync(); };
+  if (new URLSearchParams(location.search).has('empty')) { feed.hidden = true; empty.hidden = false; mark.hidden = true; }
+  sync();
+</script>
+</body>
+</html>

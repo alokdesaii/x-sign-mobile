@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>15 · Invite</title>
+<link rel="stylesheet" href="../tokens.css">
+<style>
+  a { color: inherit; text-decoration: none; }
+  .top { background: var(--navy); color: var(--white); padding: 60px var(--s5) 72px; }
+  .top img { height: 28px; display: block; margin-bottom: var(--s6); }
+  .top h1 { font-size: 24px; line-height: 30px; font-weight: 600; }
+  .top p { font-size: 15px; color: var(--gray); margin-top: 6px; }
+  .card { margin: -48px var(--s4) 0; background: var(--white); border-radius: var(--r-lg); box-shadow: 0 4px 16px rgba(0,23,65,.08); padding: var(--s4); }
+  .doc { display: flex; align-items: center; gap: var(--s3); }
+  .tile { width: 44px; height: 44px; border-radius: var(--r-sm); background: #FDECEC; color: #C62828; display: grid; place-items: center; font-size: 11px; font-weight: 700; flex: none; }
+  .doc p { font-size: 16px; font-weight: 600; color: var(--ink); }
+  .doc small { display: block; font-size: 13px; color: var(--gray); margin-top: 2px; }
+  .msg { margin-top: var(--s4); padding-top: var(--s4); border-top: 1px solid var(--bg); }
+  .msg small { font-size: 12px; color: var(--gray); }
+  .msg p { font-size: 15px; line-height: 22px; color: var(--ink); margin-top: 4px; }
+  .exp { margin: var(--s4) var(--s5) 0; font-size: 13px; color: var(--gray); display: flex; align-items: center; gap: 6px; }
+
+  .pw { margin: var(--s6) var(--s4) 0; background: var(--white); border-radius: var(--r-lg); padding: var(--s5) var(--s4); display: flex; flex-direction: column; gap: var(--s4); }
+  .pw .hd { display: flex; gap: var(--s3); align-items: flex-start; }
+  .pw .hd .ic { width: 40px; height: 40px; border-radius: 50%; background: var(--bg); color: var(--navy); display: grid; place-items: center; flex: none; }
+  .pw .hd p { font-size: 15px; font-weight: 600; color: var(--navy); }
+  .pw .hd small { display: block; font-size: 13px; font-weight: 400; color: var(--gray); margin-top: 2px; }
+  .pw input { height: 52px; border: 1px solid var(--line); border-radius: var(--r-md); padding: 0 var(--s4); font: 16px Inter; color: var(--ink); outline: none; }
+  .pw input:focus { border-color: var(--navy); }
+  .pw .err { font-size: 13px; color: var(--chip-bad); }
+  .pw.error input { border-color: var(--chip-bad); }
+
+  .bottom { position: absolute; left: 0; right: 0; bottom: 0; padding: var(--s3) var(--s4) 34px; display: flex; flex-direction: column; gap: var(--s3); align-items: center; }
+  .bottom .btn { width: 100%; }
+  .decline { font-size: 14px; font-weight: 600; color: var(--gray); }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main class="device">
+  <header class="top">
+    <img src="../assets/logo.svg" alt="X-Sign">
+    <h1>Priya S sent you a document to sign</h1>
+    <p>priya.s@example.com</p>
+  </header>
+
+  <section class="card">
+    <div class="doc">
+      <span class="tile">PDF</span>
+      <div><p>Service Agreement.pdf</p><small>4 pages · You sign 2nd</small></div>
+    </div>
+    <div class="msg">
+      <small>Message</small>
+      <p>Hi Rahul, please review and sign by Friday. Thanks!</p>
+    </div>
+  </section>
+  <p class="exp"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Expires on 26 Nov 2026</p>
+
+  <div class="pw" id="pw" hidden>
+    <div class="hd">
+      <span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span>
+      <p>Password protected<small>Enter the password shared by the sender</small></p>
+    </div>
+    <input type="password" id="pwi" placeholder="Document password" aria-label="Document password">
+    <p class="err" id="err" hidden>Incorrect password. Ask the sender for the right one.</p>
+  </div>
+
+  <div class="bottom">
+    <button class="btn btn-primary" id="go">Review &amp; sign</button>
+    <a class="decline" href="18-decline.html">Decline to sign</a>
+  </div>
+  <span class="home-ind"></span>
+</main>
+<script>
+  const locked = new URLSearchParams(location.search).has('locked');
+  pw.hidden = !locked;
+  if (locked) { go.textContent = 'Open document'; go.disabled = true; pwi.oninput = () => { go.disabled = !pwi.value; pw.classList.remove('error'); err.hidden = true; }; }
+  go.onclick = () => {
+    if (locked && pwi.value === 'wrong') { pw.classList.add('error'); err.hidden = false; return; }
+    location.href = '16-signing.html';
+  };
+</script>
+</body>
+</html>

@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>05 · Dashboard</title>
+<link rel="stylesheet" href="../tokens.css">
+<style>
+  a { color: inherit; text-decoration: none; }
+
+  /* header */
+  .top { background: var(--navy); color: var(--white); padding: 56px var(--s5) 72px; }
+  .bar { display: flex; align-items: center; gap: var(--s3); }
+  .bar .who { flex: 1; }
+  .hello { font-size: 14px; color: var(--gray); }
+  .iconbtn { position: relative; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: rgba(255,255,255,.08); }
+  .dot { position: absolute; top: 9px; right: 10px; width: 8px; height: 8px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 2px var(--navy); }
+  .avatar { width: 40px; height: 40px; border-radius: 50%; background: var(--green); color: var(--navy); display: grid; place-items: center; font-weight: 600; font-size: 14px; }
+
+  /* stats overlap header */
+  .stats { margin: -52px var(--s4) 0; background: var(--white); border-radius: var(--r-lg); display: grid; grid-template-columns: repeat(3, 1fr); box-shadow: 0 6px 20px rgba(0,23,65,.08); }
+  .stat { padding: var(--s4) var(--s3); text-align: center; }
+  .stat + .stat { border-left: 1px solid var(--line); }
+  .stat b { display: block; font-size: 22px; line-height: 28px; font-weight: 600; color: var(--navy); }
+  .stat span { font-size: 12px; color: var(--gray); }
+
+  .scroll { flex: 1; overflow-y: auto; padding-bottom: 100px; }
+  .section { padding: var(--s5) var(--s4) 0; }
+
+  /* upload row */
+  .upload { display: flex; align-items: center; gap: var(--s3); padding: var(--s4); background: var(--white); border-radius: var(--r-lg); }
+  .upload .ico { width: 44px; height: 44px; border-radius: var(--r-md); background: var(--green); color: var(--navy); display: grid; place-items: center; }
+  .upload .txt { flex: 1; }
+  .upload .t { font-weight: 600; color: var(--navy); }
+
+  /* tabs */
+  .head { display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--s3); }
+  .head h2 { font-size: 18px; font-weight: 600; color: var(--navy); }
+  .tabs { display: flex; gap: var(--s5); border-bottom: 1px solid var(--line); margin-bottom: var(--s3); }
+  .tabs button { border: 0; background: none; padding: 0 0 10px; font: 500 14px Inter; color: var(--gray); cursor: pointer; position: relative; }
+  .tabs button[aria-selected=true] { color: var(--navy); font-weight: 600; }
+  .tabs button[aria-selected=true]::after { content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--navy); border-radius: 2px; }
+  .tabs .n { display: inline-block; min-width: 18px; padding: 0 5px; margin-left: 4px; border-radius: 9px; background: var(--bg); font-size: 11px; line-height: 18px; text-align: center; }
+  .tabs [aria-selected=true] .n { background: var(--navy); color: var(--white); }
+
+  .search { display: flex; gap: var(--s2); margin-bottom: var(--s3); }
+  .search .field { flex: 1; }
+  .search .field input { height: 44px; padding: 0 var(--s4) 0 40px; background: var(--white); }
+  .search .field .icon { left: 12px; right: auto; top: 10px; color: var(--gray); }
+  .filter { width: 44px; height: 44px; border-radius: var(--r-md); border: 1px solid var(--line); background: var(--white); color: var(--navy); display: grid; place-items: center; }
+
+  /* list */
+  .list { background: var(--white); border-radius: var(--r-lg); overflow: hidden; }
+  .row { display: flex; align-items: center; gap: var(--s3); padding: 14px var(--s4); }
+  .row + .row { border-top: 1px solid var(--bg); }
+  .file { width: 40px; height: 40px; border-radius: var(--r-sm); display: grid; place-items: center; font-size: 10px; font-weight: 700; flex: none; }
+  .f-pdf { background: #FDECEC; color: #C62828; } .f-doc { background: #E6EEFF; color: #2F5BD3; } .f-xls { background: var(--chip-ok-bg); color: var(--chip-ok); }
+  .body { flex: 1; min-width: 0; }
+  .name { font-weight: 600; font-size: 15px; line-height: 20px; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: flex; align-items: center; gap: 4px; }
+  .sub { font-size: 12px; line-height: 18px; color: var(--gray); margin-top: 4px; display: flex; align-items: center; gap: 8px; min-width: 0; }
+  .sub span:last-child { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .chip { font-size: 11px; font-weight: 600; line-height: 16px; padding: 2px 8px; border-radius: 10px; white-space: nowrap; display: inline-flex; align-items: center; gap: 4px; }
+  .chip::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+  .s-pending { background: var(--chip-wait-bg); color: var(--chip-wait); }
+  .s-partial { background: #E6EEFF; color: #2F5BD3; }
+  .s-done { background: var(--chip-ok-bg); color: var(--chip-ok); }
+  .s-declined, .s-failed { background: var(--chip-bad-bg); color: var(--chip-bad); }
+  .s-draft { background: var(--bg); color: var(--gray); }
+  .more { width: 32px; height: 32px; margin-right: -8px; border: 0; background: none; color: var(--gray); display: grid; place-items: center; cursor: pointer; }
+  .sign { height: 28px; padding: 0 12px; border-radius: 14px; background: var(--green); color: var(--navy); font-size: 12px; font-weight: 600; display: inline-flex; align-items: center; }
+  .empty { text-align: center; padding: var(--s6) 0; color: var(--gray); font-size: 14px; }
+  .foot { text-align: center; padding: var(--s4) 0; font-size: 13px; }
+  .foot a { color: var(--navy); font-weight: 600; }
+
+  /* tab bar */
+  .tabbar { position: absolute; left: 0; right: 0; bottom: 0; height: 84px; background: var(--white); border-top: 1px solid var(--line); display: flex; padding: 8px 8px 0; }
+  .tabbar a { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 11px; font-weight: 500; color: var(--gray); }
+  .tabbar a.on { color: var(--navy); font-weight: 600; }
+  .tabbar .new { width: 52px; height: 52px; margin-top: -22px; border-radius: 50%; background: var(--green); color: var(--navy); display: grid; place-items: center; box-shadow: 0 6px 16px rgba(0,23,65,.2); border: 4px solid var(--white); }
+  svg { flex: none; }
+</style>
+</head>
+<body>
+<main class="device">
+  <div class="scroll">
+    <header class="top">
+      <div class="bar">
+        <div class="who">
+          <p class="hello">Good morning,</p>
+          <h1 class="h2">Alok Desai</h1>
+        </div>
+        <a class="iconbtn" href="09-notifications.html" aria-label="Notifications, 5 unread">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>
+          <span class="dot"></span>
+        </a>
+        <a class="avatar" href="21-profile.html" aria-label="Profile">AD</a>
+      </div>
+    </header>
+
+    <div class="stats">
+      <a class="stat" href="#" data-go="requests"><b>2</b><span>To sign</span></a>
+      <a class="stat" href="#" data-go="recent"><b>4</b><span>Waiting</span></a>
+      <a class="stat" href="#" data-go="recent"><b>9</b><span>Completed</span></a>
+    </div>
+
+    <div class="section">
+      <a class="upload" href="10-upload.html">
+        <span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4m0 0-4 4m4-4 4 4"/><path d="M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></span>
+        <span class="txt"><span class="t">Upload documents</span><br><span class="small muted">PDF, Word or Excel · up to 20 MB</span></span>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--gray)" stroke-width="2" stroke-linecap="round"><path d="m9 18 6-6-6-6"/></svg>
+      </a>
+    </div>
+
+    <div class="section">
+      <div class="head"><h2>Documents</h2></div>
+      <div class="tabs" role="tablist">
+        <button role="tab" aria-selected="true" data-tab="recent">Recent<span class="n">15</span></button>
+        <button role="tab" aria-selected="false" data-tab="requests">To sign<span class="n">2</span></button>
+        <button role="tab" aria-selected="false" data-tab="drafts">Drafts<span class="n">2</span></button>
+      </div>
+      <div class="search">
+        <label class="field">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input id="q" type="search" placeholder="Search documents" aria-label="Search documents">
+        </label>
+        <a class="filter" href="06-filter.html" aria-label="Advance search">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 6h16M7 12h10M10 18h4"/></svg>
+        </a>
+      </div>
+      <section class="list" id="list" aria-live="polite"></section>
+      <p class="foot" id="foot"></p>
+    </div>
+  </div>
+
+  <nav class="tabbar" aria-label="Main">
+    <a class="on" href="05-dashboard.html"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Home</a>
+    <a href="20-templates.html"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>Templates</a>
+    <a href="27-new-type.html" aria-label="New document"><span class="new"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></a>
+    <a href="09-notifications.html"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>Alerts</a>
+    <a href="21-profile.html"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Profile</a>
+  </nav>
+  <span class="home-ind"></span>
+</main>
+
+<script>
+  // ponytail: mock data inline; real app swaps for API
+  const S = { pending: 'Pending', partial: 'Partially Done', done: 'Signature Done', declined: 'Declined', failed: 'Failed', draft: 'Draft' };
+  const data = {
+    recent: [
+      { name: 'Vendor NDA.pdf', sub: 'To Priya S, Rahul M +1 · Expires 2 Dec', s: 'pending', lock: true },
+      { name: 'Service Agreement.pdf', sub: 'To Meera K · Expires 26 Nov', s: 'partial' },
+      { name: 'Price List Q4.xlsx', sub: 'To Finance team · 19 Nov', s: 'done' },
+      { name: 'Offer Letter.docx', sub: 'To Arjun T · 17 Nov', s: 'declined' },
+      { name: 'Board Resolution.pdf', sub: 'To Director, CFO +1 · 17 Nov', s: 'failed' },
+    ],
+    requests: [
+      { name: 'Annual Policy Ack.pdf', sub: 'From HR Team · Expires 30 Nov', sign: true },
+      { name: 'Expense Approval.pdf', sub: 'From Finance · Expires 28 Nov', sign: true },
+    ],
+    drafts: [
+      { name: 'Lease Renewal.pdf', sub: 'Edited 24 Nov · No recipients', s: 'draft' },
+      { name: 'Consultant Contract.docx', sub: 'Edited 22 Nov · 1 recipient', s: 'draft' },
+    ],
+  };
+  const totals = { recent: 15, requests: 2, drafts: 2 };
+  const ext = n => { const e = n.split('.').pop(); return e.startsWith('xls') ? ['xls', 'XLS'] : e.startsWith('doc') ? ['doc', 'DOC'] : ['pdf', 'PDF']; };
+  const lock = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--gray)" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
+  const dots = '<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="12" cy="19" r="1.6"/></svg>';
+  let tab = 'recent';
+
+  const render = () => {
+    const q = document.getElementById('q').value.toLowerCase();
+    const rows = data[tab].filter(d => d.name.toLowerCase().includes(q));
+    document.getElementById('list').innerHTML = rows.length ? rows.map(d => {
+      const [c, l] = ext(d.name);
+      const href = d.sign ? '16-signing.html' : tab === 'drafts' ? '12-place-fields.html' : '07-document-detail.html';
+      const chip = d.sign ? '' : `<span class="chip s-${d.s}">${S[d.s]}</span>`;
+      const end = d.sign ? `<a class="sign" href="${href}">Sign</a>` : `<a class="more" href="08-actions.html" aria-label="More actions for ${d.name}">${dots}</a>`;
+      return `<div class="row">
+        <a class="file f-${c}" href="${href}">${l}</a>
+        <a class="body" href="${href}"><p class="name">${d.lock ? lock : ''}${d.name}</p><p class="sub">${chip}<span>${d.sub}</span></p></a>
+        ${end}
+      </div>`;
+    }).join('') : `<p class="empty">No documents found</p>`;
+    document.getElementById('foot').innerHTML = rows.length && !q && totals[tab] > rows.length ? `<a href="#">View all ${totals[tab]}</a>` : '';
+  };
+
+  const select = t => { document.querySelectorAll('.tabs button').forEach(x => x.setAttribute('aria-selected', x.dataset.tab === t)); tab = t; render(); };
+  document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => select(b.dataset.tab));
+  document.querySelectorAll('[data-go]').forEach(a => a.onclick = e => { e.preventDefault(); select(a.dataset.go); });
+  document.getElementById('q').oninput = render;
+  render();
+</script>
+</body>
+</html>

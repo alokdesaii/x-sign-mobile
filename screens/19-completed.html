@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>19 · Completed</title>
+<link rel="stylesheet" href="../tokens.css">
+<style>
+  a { color: inherit; text-decoration: none; }
+  .done { flex: 1; background: var(--white); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 0 var(--s6) 140px; gap: 8px; }
+  .done .tick { width: 72px; height: 72px; border-radius: 50%; background: #E3F8EC; color: #1B8A4B; display: grid; place-items: center; margin-bottom: var(--s3); }
+  .done h1 { font-size: 22px; font-weight: 600; color: var(--navy); }
+  .done p { font-size: 15px; line-height: 22px; color: var(--gray); }
+  .done .file { margin-top: var(--s5); display: flex; align-items: center; gap: var(--s3); background: var(--bg); border-radius: var(--r-lg); padding: 12px var(--s4); width: 100%; text-align: left; }
+  .tile { width: 40px; height: 40px; border-radius: var(--r-sm); background: #FDECEC; color: #C62828; display: grid; place-items: center; font-size: 10px; font-weight: 700; flex: none; }
+  .file div { flex: 1; } .file b { display: block; font-size: 15px; font-weight: 600; color: var(--ink); } .file small { font-size: 12px; color: var(--gray); }
+  .acts { position: absolute; left: var(--s4); right: var(--s4); bottom: 34px; display: flex; flex-direction: column; gap: var(--s3); }
+
+  .top { background: var(--navy); color: var(--white); padding: 52px var(--s4) var(--s5); display: flex; align-items: center; gap: var(--s3); }
+  .ib { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: rgba(255,255,255,.08); color: var(--white); flex: none; border: 0; cursor: pointer; }
+  .top h2 { flex: 1; font-size: 20px; font-weight: 600; }
+  .scroll { flex: 1; overflow-y: auto; padding: var(--s5) var(--s4) 120px; }
+  .label { font-size: 13px; font-weight: 600; color: var(--gray); margin: 0 var(--s1) var(--s2); }
+  .card { background: var(--white); border-radius: var(--r-lg); margin-bottom: var(--s5); }
+  .kv { display: flex; justify-content: space-between; gap: var(--s3); padding: 12px var(--s4); font-size: 14px; }
+  .kv + .kv { border-top: 1px solid var(--bg); }
+  .kv span { color: var(--gray); } .kv b { font-weight: 500; color: var(--ink); text-align: right; }
+  .ok { color: #1B8A4B !important; font-weight: 600 !important; }
+  .s { display: flex; gap: var(--s3); padding: 12px var(--s4); }
+  .s + .s { border-top: 1px solid var(--bg); }
+  .s .dot { width: 24px; height: 24px; border-radius: 50%; background: #E3F8EC; color: #1B8A4B; display: grid; place-items: center; flex: none; margin-top: 2px; }
+  .s .dot.cc { background: var(--bg); color: var(--gray); }
+  .s div { flex: 1; } .s b { display: block; font-size: 15px; font-weight: 600; color: var(--ink); }
+  .s small { display: block; font-size: 12px; color: var(--gray); line-height: 18px; }
+  .bottom { position: absolute; left: 0; right: 0; bottom: 0; background: var(--white); border-top: 1px solid var(--line); padding: var(--s3) var(--s4) 34px; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main class="device">
+  <!-- completed -->
+  <section class="done" id="v1">
+    <span class="tick"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></span>
+    <h1>You're all done</h1>
+    <p>Everyone has signed. A copy has been emailed to all recipients.</p>
+    <div class="file"><span class="tile">PDF</span><div><b>Service Agreement.pdf</b><small>Completed · 27 Nov 2026</small></div></div>
+  </section>
+  <div class="acts" id="a1">
+    <button class="btn btn-primary">Download signed copy</button>
+    <button class="btn btn-secondary" id="toCert">View certificate</button>
+  </div>
+
+  <!-- certificate -->
+  <header class="top" id="v2h" hidden>
+    <button class="ib" id="back" aria-label="Back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m15 18-6-6 6-6"/></svg></button>
+    <h2>Certificate of completion</h2>
+  </header>
+  <div class="scroll" id="v2" hidden>
+    <section class="card">
+      <div class="kv"><span>Document</span><b>Service Agreement.pdf</b></div>
+      <div class="kv"><span>Envelope ID</span><b>XS-7F3A-21C9</b></div>
+      <div class="kv"><span>Sent by</span><b>Priya S</b></div>
+      <div class="kv"><span>Status</span><b class="ok">Completed</b></div>
+      <div class="kv"><span>Completed on</span><b>27 Nov 2026, 10:42</b></div>
+    </section>
+    <p class="label">Signing history</p>
+    <section class="card">
+      <div class="s"><span class="dot"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="m5 12 5 5 9-10"/></svg></span><div><b>Meera K</b><small>meera.k@example.com</small><small>Signed 20 Nov 2026, 16:05</small></div></div>
+      <div class="s"><span class="dot"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="m5 12 5 5 9-10"/></svg></span><div><b>Rahul M</b><small>rahul.m@example.com</small><small>Signed 27 Nov 2026, 10:42</small></div></div>
+      <div class="s"><span class="dot cc"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><div><b>Legal team</b><small>legal@example.com</small><small>Copy sent 27 Nov 2026, 10:42</small></div></div>
+    </section>
+  </div>
+  <div class="bottom" id="v2b" hidden><button class="btn btn-primary">Download certificate</button></div>
+  <span class="home-ind"></span>
+</main>
+<script>
+  const cert = on => { ['v1','a1'].forEach(i => document.getElementById(i).hidden = on); ['v2h','v2','v2b'].forEach(i => document.getElementById(i).hidden = !on); };
+  toCert.onclick = () => cert(true); back.onclick = () => cert(false);
+  if (new URLSearchParams(location.search).has('cert')) cert(true);
+</script>
+</body>
+</html>

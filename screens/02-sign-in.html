@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>02 · Sign in</title>
+<link rel="stylesheet" href="../tokens.css">
+<style>
+  .device { background: var(--navy); }
+  .brand { height: 280px; display: flex; flex-direction: column; align-items: center; padding-top: 56px; gap: var(--s5); color: var(--white); text-align: center; }
+  .brand img { width: 72px; }
+  .brand p { font-size: 16px; line-height: 24px; }
+  .panel { flex: 1; background: var(--white); border-radius: 24px 24px 0 0; padding: var(--s6) var(--s5) 40px; display: flex; flex-direction: column; }
+  .intro { margin-bottom: 28px; }
+  .intro .body { margin-top: var(--s2); }
+  form { display: flex; flex-direction: column; gap: var(--s4); }
+  .links { margin-top: var(--s5); display: flex; flex-direction: column; gap: var(--s3); text-align: center; }
+  .links a { color: var(--navy); font-weight: 600; text-decoration: underline; }
+</style>
+</head>
+<body>
+<main class="device">
+  <header class="brand">
+    <img src="../assets/logo.svg" alt="X-Sign">
+    <p>Simplify Your<br>Document Workflow</p>
+  </header>
+
+  <section class="panel">
+    <div class="intro">
+      <h1 class="h1" style="color:var(--navy)">Welcome Back!</h1>
+      <p class="body">Log in to your account</p>
+    </div>
+
+    <form id="form" novalidate>
+      <label class="field">
+        <input id="id" type="text" autocomplete="username" placeholder="Email ID / User Name" aria-label="Email ID or user name">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+      </label>
+      <div>
+        <label class="field" id="pwField">
+          <input id="pw" type="password" autocomplete="current-password" placeholder="Password" aria-label="Password">
+          <button type="button" class="icon" id="eye" aria-label="Show password">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+          </button>
+        </label>
+        <p class="field-msg" id="pwMsg" hidden></p>
+      </div>
+      <button class="btn btn-primary" id="submit" type="submit" disabled>Next</button>
+    </form>
+
+    <div class="links small">
+      <p>Forgot Password? <a href="04-forgot-password.html">Get Password</a></p>
+      <p>Trouble logging in? <a href="mailto:support@example.com">Contact Support</a></p>
+    </div>
+  </section>
+  <span class="home-ind"></span>
+</main>
+
+<script>
+  // ponytail: mock auth — password "wrong" shows the error state, anything else goes to OTP
+  const $ = s => document.querySelector(s);
+  const sync = () => $('#submit').disabled = !($('#id').value.trim() && $('#pw').value);
+  $('#id').oninput = $('#pw').oninput = () => { sync(); $('#pwField').classList.remove('error'); $('#pwMsg').hidden = true; };
+  $('#eye').onclick = () => { const p = $('#pw'); p.type = p.type === 'password' ? 'text' : 'password'; };
+  $('#form').onsubmit = e => {
+    e.preventDefault();
+    if ($('#pw').value === 'wrong') {
+      $('#pwField').classList.add('error'); $('#pwMsg').hidden = false;
+      $('#pwMsg').textContent = 'Login failed due to incorrect password. Try again or contact the admin.';
+      return;
+    }
+    location.href = '03-otp.html?to=' + encodeURIComponent($('#id').value.trim());
+  };
+</script>
+</body>
+</html>

@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>03 · One Time Password</title>
+<link rel="stylesheet" href="../tokens.css">
+<style>
+  .device { background: var(--navy); }
+  .brand { height: 280px; display: flex; flex-direction: column; align-items: center; padding-top: 56px; gap: var(--s5); color: var(--white); text-align: center; }
+  .brand img { width: 72px; }
+  .brand p { font-size: 16px; line-height: 24px; }
+  .panel { flex: 1; background: var(--white); border-radius: 24px 24px 0 0; padding: var(--s6) var(--s5) 40px; display: flex; flex-direction: column; }
+  .back { display: inline-flex; align-items: center; gap: 4px; color: var(--navy); font-weight: 500; text-decoration: none; margin-bottom: var(--s4); }
+  .intro .body { margin-top: var(--s2); }
+  .intro b { color: var(--navy); font-weight: 600; }
+  .otp { display: flex; gap: var(--s3); margin: 28px 0 0; }
+  .otp input { width: 100%; height: 64px; text-align: center; font: 600 24px Inter, sans-serif; color: var(--navy); border: 1px solid var(--line); border-radius: var(--r-md); outline: none; }
+  .otp input:focus { border-color: var(--navy); }
+  .otp.error input { border-color: var(--chip-bad); }
+  .resend { margin: var(--s4) 0 var(--s5); text-align: center; }
+  .resend button:disabled { color: var(--gray); text-decoration: none; cursor: default; }
+</style>
+</head>
+<body>
+<main class="device">
+  <header class="brand">
+    <img src="../assets/logo.svg" alt="X-Sign">
+    <p>Simplify Your<br>Document Workflow</p>
+  </header>
+
+  <section class="panel">
+    <a class="back small" href="02-sign-in.html">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m15 18-6-6 6-6"/></svg>Back
+    </a>
+    <div class="intro">
+      <h1 class="h1" style="color:var(--navy)">One Time Password</h1>
+      <p class="body">Enter the One Time Password sent to <b id="to">your email address</b>.</p>
+    </div>
+
+    <form id="form" novalidate>
+      <div class="otp" id="otp" role="group" aria-label="Enter four digit OTP">
+        <input inputmode="numeric" maxlength="1" autocomplete="one-time-code" aria-label="Digit 1">
+        <input inputmode="numeric" maxlength="1" aria-label="Digit 2">
+        <input inputmode="numeric" maxlength="1" aria-label="Digit 3">
+        <input inputmode="numeric" maxlength="1" aria-label="Digit 4">
+      </div>
+      <p class="field-msg" id="msg" hidden></p>
+
+      <p class="small resend">Didn't receive it? <button type="button" class="link" id="resend" disabled>Resend in <span id="t">30</span>s</button></p>
+
+      <button class="btn btn-primary" id="submit" type="submit" disabled>Verify</button>
+    </form>
+  </section>
+  <span class="home-ind"></span>
+</main>
+
+<script>
+  // ponytail: mock OTP — 1234 passes, anything else shows "Invalid OTP"
+  const $ = s => document.querySelector(s);
+  const boxes = [...document.querySelectorAll('.otp input')];
+  const to = new URLSearchParams(location.search).get('to');
+  if (to) $('#to').textContent = to.includes('@') ? to.replace(/^(.).*(@.*)$/, '$1•••$2') : to;
+
+  const code = () => boxes.map(b => b.value).join('');
+  const setErr = m => { $('#otp').classList.toggle('error', !!m); $('#msg').hidden = !m; $('#msg').textContent = m || ''; };
+
+  boxes.forEach((b, i) => {
+    b.oninput = () => {
+      b.value = b.value.replace(/\D/g, '').slice(-1);
+      if (b.value && boxes[i + 1]) boxes[i + 1].focus();
+      setErr(); $('#submit').disabled = code().length < 4;
+    };
+    b.onkeydown = e => { if (e.key === 'Backspace' && !b.value && boxes[i - 1]) boxes[i - 1].focus(); };
+    b.onpaste = e => {
+      e.preventDefault();
+      const d = e.clipboardData.getData('text').replace(/\D/g, '').slice(0, 4);
+      boxes.forEach((x, j) => x.value = d[j] || '');
+      boxes[Math.min(d.length, 3)].focus(); $('#submit').disabled = d.length < 4;
+    };
+  });
+  boxes[0].focus();
+
+  let left = 30, timer;
+  const tick = () => { left--; $('#t').textContent = left; if (left <= 0) { clearInterval(timer); $('#resend').disabled = false; $('#resend').textContent = 'Resend OTP'; } };
+  const start = () => { left = 30; $('#resend').disabled = true; $('#resend').innerHTML = 'Resend in <span id="t">30</span>s'; timer = setInterval(tick, 1000); };
+  $('#resend').onclick = () => { boxes.forEach(b => b.value = ''); boxes[0].focus(); setErr(); start(); };
+  start();
+
+  $('#form').onsubmit = e => {
+    e.preventDefault();
+    if (code().length < 4) return setErr('Please enter OTP before verifying');
+    if (code() !== '1234') return setErr('Invalid OTP');
+    location.href = '05-dashboard.html';
+  };
+</script>
+</body>
+</html>
